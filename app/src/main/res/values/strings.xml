@@ -203,4 +203,5 @@
     <string name="settings_about_version">Version:</string>
     <string name="settings_about_copyright">&#169;2013&#8211;2026 Simple Speech Timer</string>
     <string name="settings_about_rights">All rights reserved</string>
+    <string name="settings_studio_brand" translatable="false">Happy Puppy Apps</string>
 </resources>
