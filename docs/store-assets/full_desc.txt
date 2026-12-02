@@ -1,0 +1,37 @@
+A clean, distraction-free speech timer built for Toastmasters meetings, presentations, and public speaking practice. The full screen smoothly transitions through Green, Yellow, and Red phases so speakers can see their timing from across the room.
+
+BUILT FOR SPEAKERS AND MEETING TIMERS
+- Act as the official Timer at Toastmasters meetings
+- Practice speeches, pitches, and presentations on your own
+- Record speaker times and share single or full meeting timing reports
+
+PRESET AND CUSTOM SPEECH TIMES
+- Table Topics (1-2 min)
+- Evaluation (2-3 min)
+- Ice Breaker (4-6 min)
+- Prepared Speech (5-7 min)
+- Last Custom quick-start card on the home screen
+- Custom durations (1-60 min) with quick presets (3-5, 8-10, 12-15, 20-30 min), range slider, hold-to-repeat steppers, and live Green / Yellow / Red signal time preview
+
+CLEAR VISUAL, HAPTIC, AND AUDIO CUES
+- Full-screen Green, Yellow, and Red backgrounds paired with distinct phase icons and labels
+- Speaker-facing mode to hide controls for unobstructed visibility
+- Threshold progress bar with milestone markers and side-by-side landscape layout for phones and tablets
+- Optional vibration (with a distinct double-pulse on Red) and sound alerts when phases change, with built-in test controls in Settings
+- Optional Keep Screen On setting while timing (keep the timer screen open for alerts)
+- Accurate monotonic timing that preserves elapsed time across pause, resume, and accidental restarts (with Undo)
+
+SPEAKER HISTORY AND SHARING
+- Save speaker name, speech type, target range, elapsed duration, phase reached, and date locally
+- Edit speaker names, sort by date, name, or speech type, and undo accidental deletes
+- Share an individual speaker's result or a full meeting report via any email, messaging, or notes app
+
+MODERN, ACCESSIBLE, AND PRIVATE
+- Material 3 design with System, Light, Dark, and optional Dynamic Color themes
+- Built with TalkBack support, polite phase announcements, verified contrast, large font scaling, and reduced motion support
+
+100% OFFLINE & AD-FREE
+Simple Speech Timer is completely free, open source, ad-free, and offline - with zero accounts, zero tracking, zero analytics, and zero internet permission required.
+
+Source code & feedback:
+https://github.com/guyguy2/SpeechTimer_Jetpack
