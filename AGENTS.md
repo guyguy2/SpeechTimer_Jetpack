@@ -55,3 +55,8 @@ Toastmasters speech timer (`:app`, package `com.happypuppy.toastmasterstimer`). 
 - **Alias:** `speechtimer` | **Package:** `com.happypuppy.toastmasterstimer` | **Canonical `Pixel_10` port:** `emulator-5556`
 - **Local CI/CD & release:** `cd /Users/guy/dev/android/cicd && rex do rex/pipeline.lua app=speechtimer mode=verify` (or `scripts/local-ci.sh --app speechtimer`)
 - **Workspace rules & live Play status:** `/Users/guy/dev/android/cicd/AGENTS.md` and `/Users/guy/dev/android/cicd/app-state.md`
+
+## Agent Execution
+
+- Use subagents (`invoke_subagent`, `run_workflow`, `/swarm`) and/or Rex panes running separate `agy` instances (`rex split` / `rex window new ... -- agy -i "..."` or `agy -p "..."`) as needed when parallelism, context isolation, or a live monitorable session makes sense. Skip delegation for trivial edits; isolate concurrent writers via `workspace: "share"` or `git worktree add`, and follow `/Users/guy/dev/android/AGENTS.md` (Section 4) and `android-orchestration`.
+- Prompt the user **one decision or action at a time** (multiple choice via `ask_question` when available, with `(Recommended)` first and a brief reason; see `/Users/guy/dev/android/AGENTS.md` Section 5).
