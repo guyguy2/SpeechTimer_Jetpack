@@ -73,18 +73,15 @@ class SpeechTypeTest {
     }
 
     @Test
-    fun everyType_hasADistinctNonZeroLabelRes() {
+    fun everyType_hasADistinctLabelRes() {
         val labelResIds = SpeechType.entries.map { it.labelRes }
-        assertTrue(labelResIds.all { it != 0 })
         assertEquals(labelResIds.size, labelResIds.toSet().size)
     }
 
     @Test
-    fun everyPreset_hasADistinctNonZeroCardTitleRes() {
+    fun everyPreset_hasADistinctCardTitleRes() {
         val presetCardTitles = SpeechType.presets.map { it.cardTitleRes }
-        assertTrue(presetCardTitles.all { it != 0 })
         assertEquals(presetCardTitles.size, presetCardTitles.toSet().size)
-        assertTrue(SpeechType.CUSTOM.cardTitleRes != 0)
     }
 
     @Test

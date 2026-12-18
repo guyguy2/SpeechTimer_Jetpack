@@ -7,34 +7,15 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.happypuppy.toastmasterstimer.data.preferences.AppTheme
 import com.happypuppy.toastmasterstimer.data.preferences.DataStoreManager
-import com.happypuppy.toastmasterstimer.navigation.Screen
-import com.happypuppy.toastmasterstimer.navigation.Screen.SavedDataScreen
-import com.happypuppy.toastmasterstimer.navigation.SpeechTimerNavigationShell
-import com.happypuppy.toastmasterstimer.navigation.TimerRoute
-import com.happypuppy.toastmasterstimer.ui.screens.MainScreen
-import com.happypuppy.toastmasterstimer.ui.screens.SavedDataScreen
-import com.happypuppy.toastmasterstimer.ui.screens.SettingsScreen
-import com.happypuppy.toastmasterstimer.ui.screens.SpeechTimePicker
-import com.happypuppy.toastmasterstimer.ui.screens.SpeechTimerViewModel
-import com.happypuppy.toastmasterstimer.ui.screens.TimerScreen
-import com.happypuppy.toastmasterstimer.ui.screens.TimerViewModel
-import com.happypuppy.toastmasterstimer.ui.theme.SimpleSpeechTimerTheme
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import org.koin.androidx.compose.koinViewModel
 
 class MainActivity : ComponentActivity() {
     private val dataStoreManager: DataStoreManager by inject()
@@ -81,16 +62,10 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
 
-            val koinViewModel = koinViewModel<SpeechTimerViewModel>()
-            SimpleSpeechTimerTheme(
+            SimpleSpeechTimerApp(
                 themePreference = resolvedTheme,
                 dynamicColor = resolvedDynamicColor
-            ) {
-                val navController = rememberNavController()
-                SpeechTimerNavigationShell(navController = navController) {
-                    NavGraph(navController = navController, koinViewModel = koinViewModel)
-                }
-            }
+            )
         }
     }
 
@@ -98,34 +73,5 @@ class MainActivity : ComponentActivity() {
         // Default scrims recommended by AndroidX Activity for edge-to-edge 3-button nav bars.
         private val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
         private val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
-    }
-}
-
-@Composable
-fun NavGraph(navController: NavHostController, koinViewModel: SpeechTimerViewModel) {
-    NavHost(navController = navController, startDestination = Screen.Main.route) {
-        composable(Screen.Main.route) {
-            MainScreen(navController = navController, viewModel = koinViewModel)
-        }
-        composable(Screen.Settings.route) {
-            SettingsScreen(navController)
-        }
-        composable<TimerRoute> { backStackEntry ->
-            val route = backStackEntry.toRoute<TimerRoute>()
-            val timerViewModel = koinViewModel<TimerViewModel>(viewModelStoreOwner = backStackEntry)
-
-            TimerScreen(
-                navController = navController,
-                route = route,
-                viewModel = koinViewModel,
-                timerViewModel = timerViewModel
-            )
-        }
-        composable(Screen.CustomSpeechScreen.route) {
-            SpeechTimePicker(navController = navController)
-        }
-        composable(SavedDataScreen.route) {
-            SavedDataScreen(navController, koinViewModel)
-        }
     }
 }

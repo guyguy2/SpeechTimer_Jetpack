@@ -39,7 +39,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext
-import java.util.Date
+import kotlin.time.Instant
 
 /**
  * Accessibility-check (ATF) tests for the screens other than the timer, one per screen or state,
@@ -100,7 +100,7 @@ class ScreenAccessibilityTest {
                     speechType = "SPEECH",
                     duration = "05:10",
                     phaseReached = "GREEN",
-                    createdAt = Date(2_000L)
+                    createdAt = Instant.fromEpochMilliseconds(2_000L)
                 )
             )
             repository.insertSpeaker(
@@ -109,7 +109,7 @@ class ScreenAccessibilityTest {
                     speechType = "TABLE TOPICS",
                     duration = "01:40",
                     phaseReached = "YELLOW",
-                    createdAt = Date(1_000L)
+                    createdAt = Instant.fromEpochMilliseconds(1_000L)
                 )
             )
         }
@@ -206,7 +206,7 @@ class AdaptiveScreenAccessibilityTest {
                     speechType = "SPEECH",
                     duration = "05:10",
                     phaseReached = "GREEN",
-                    createdAt = Date(2_000L)
+                    createdAt = Instant.fromEpochMilliseconds(2_000L)
                 )
             )
             repository.insertSpeaker(
@@ -215,7 +215,7 @@ class AdaptiveScreenAccessibilityTest {
                     speechType = "TABLE TOPICS",
                     duration = "01:40",
                     phaseReached = "YELLOW",
-                    createdAt = Date(1_000L)
+                    createdAt = Instant.fromEpochMilliseconds(1_000L)
                 )
             )
         }

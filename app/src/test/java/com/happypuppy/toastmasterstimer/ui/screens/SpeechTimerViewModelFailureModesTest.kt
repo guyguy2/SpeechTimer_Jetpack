@@ -19,7 +19,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.util.Date
+import kotlin.time.Instant
 
 /**
  * Failure-mode and fallback behaviour of [SpeechTimerViewModel] that the main test does not
@@ -38,7 +38,7 @@ class SpeechTimerViewModelFailureModesTest {
         name = name,
         speechType = "SPEECH",
         duration = "05:30",
-        createdAt = Date(id * 1_000L)
+        createdAt = Instant.fromEpochMilliseconds(id * 1_000L)
     )
 
     @Test
@@ -118,7 +118,7 @@ class SpeechTimerViewModelFailureModesTest {
         assertEquals("ICE BREAKER", saved.speechType)
         assertEquals("04:59", saved.duration)
         assertNotNull(saved.createdAt)
-        assertTrue(saved.createdAt.time >= before)
+        assertTrue(saved.createdAt.toEpochMilliseconds() >= before)
         assertTrue(saved.id > 0)
     }
 

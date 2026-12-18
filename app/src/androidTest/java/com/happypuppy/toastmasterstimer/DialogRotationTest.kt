@@ -24,7 +24,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext
-import java.util.Date
+import kotlin.time.Instant
 
 /**
  * Dialogs and the typed name must survive a rotation. `recreate()` is the rotation proxy used by
@@ -140,10 +140,10 @@ class DialogRotationTest {
     fun selectedSortOption_survivesRotation() {
         runBlocking {
             repository.insertSpeaker(
-                Speaker(name = "Amy", speechType = "SPEECH", duration = "05:10", createdAt = Date(1_000L))
+                Speaker(name = "Amy", speechType = "SPEECH", duration = "05:10", createdAt = Instant.fromEpochMilliseconds(1_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Zoe", speechType = "SPEECH", duration = "05:20", createdAt = Date(2_000L))
+                Speaker(name = "Zoe", speechType = "SPEECH", duration = "05:20", createdAt = Instant.fromEpochMilliseconds(2_000L))
             )
         }
         rule.waitForText("Table Topics")

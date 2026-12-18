@@ -5,7 +5,7 @@ import com.happypuppy.toastmasterstimer.util.TimerPhase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.util.Date
+import kotlin.time.Instant
 
 class SpeakerShareFormatterTest {
 
@@ -66,7 +66,7 @@ class SpeakerShareFormatterTest {
             name = "Alex Morgan",
             speechType = "TABLE TOPICS",
             duration = "01:35",
-            createdAt = Date(1_000L),
+            createdAt = Instant.fromEpochMilliseconds(1_000L),
             speechTypeId = "table_topics",
             minSeconds = 60,
             maxSeconds = 120,
@@ -128,7 +128,7 @@ class SpeakerShareFormatterTest {
             name = "Blair",
             speechType = "Legacy Custom",
             duration = "03:10",
-            createdAt = Date(2_000L)
+            createdAt = Instant.fromEpochMilliseconds(2_000L)
         )
 
         val summary = formatSpeakerSummary(legacySpeaker, "Nov 24, 2026 19:00", labels)
@@ -184,7 +184,7 @@ class SpeakerShareFormatterTest {
             name = "Alex",
             speechType = "TABLE TOPICS",
             duration = "01:20",
-            createdAt = Date(1_000L),
+            createdAt = Instant.fromEpochMilliseconds(1_000L),
             minSeconds = 60,
             maxSeconds = 120,
             phaseReached = "GREEN"
@@ -194,12 +194,12 @@ class SpeakerShareFormatterTest {
             name = "Blair",
             speechType = "Legacy",
             duration = "03:00",
-            createdAt = Date(2_000L)
+            createdAt = Instant.fromEpochMilliseconds(2_000L)
         )
 
         val text = formatAllSpeakersShareText(
             speakers = listOf(first, second),
-            formatDate = { date -> if (date.time == 1_000L) "Date 1" else "Date 2" },
+            formatDate = { date -> if (date.toEpochMilliseconds() == 1_000L) "Date 1" else "Date 2" },
             labels = labels
         )
 

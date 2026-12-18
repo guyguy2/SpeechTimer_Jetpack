@@ -20,16 +20,23 @@ class StringLiteralGuardTest {
 
     @Test
     fun `no user-facing string literals in app main sources`() {
-        val root = File("src/main/java")
-        assertTrue("run from the app module directory, missing ${root.absolutePath}", root.isDirectory)
+        val roots = listOf(
+            File("src/main/java"),
+            File("../shared/src/commonMain/kotlin")
+        )
+        roots.forEach { root ->
+            assertTrue("run from the app module directory, missing ${root.absolutePath}", root.isDirectory)
+        }
 
-        val violations = root.walkTopDown()
-            .filter { it.isFile && it.extension == "kt" }
-            .flatMap { file -> findUserFacingLiterals(file.readText()).map { "${file.path}: $it" } }
-            .toList()
+        val violations = roots.flatMap { root ->
+            root.walkTopDown()
+                .filter { it.isFile && it.extension == "kt" }
+                .flatMap { file -> findUserFacingLiterals(file.readText()).map { "${file.path}: $it" } }
+                .toList()
+        }
 
         assertEquals(
-            "Move these to res/values/strings.xml (or extend the allow-list with a reason):\n" +
+            "Move these to strings.xml (or extend the allow-list with a reason):\n" +
                 violations.joinToString("\n"),
             emptyList<String>(),
             violations

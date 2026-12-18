@@ -68,7 +68,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext
-import java.util.Date
+import kotlin.time.Instant
 import kotlin.math.abs
 
 /**
@@ -106,10 +106,10 @@ class SavedDataSwipeAndUndoInstrumentedTest {
     fun endToStartSwipeDeletesAndUndoRestoresRowWithResetSwipeState() {
         runBlocking {
             repository.insertSpeaker(
-                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Date(2_000L))
+                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Instant.fromEpochMilliseconds(2_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Date(1_000L))
+                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Instant.fromEpochMilliseconds(1_000L))
             )
         }
 
@@ -159,10 +159,10 @@ class SavedDataSwipeAndUndoInstrumentedTest {
     fun consecutiveDeletesSupportLifoMultiUndo() {
         runBlocking {
             repository.insertSpeaker(
-                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Date(2_000L))
+                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Instant.fromEpochMilliseconds(2_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Date(1_000L))
+                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Instant.fromEpochMilliseconds(1_000L))
             )
         }
 
@@ -216,13 +216,13 @@ class SavedDataSwipeAndUndoInstrumentedTest {
     fun threeRapidSwipeDeletes_restoreInLifoOrderWithResetSwipeState() {
         runBlocking {
             repository.insertSpeaker(
-                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Date(3_000L))
+                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Instant.fromEpochMilliseconds(3_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Date(2_000L))
+                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Instant.fromEpochMilliseconds(2_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Jordan Taylor", speechType = "EVALUATION", duration = "02:30", createdAt = Date(1_000L))
+                Speaker(name = "Jordan Taylor", speechType = "EVALUATION", duration = "02:30", createdAt = Instant.fromEpochMilliseconds(1_000L))
             )
         }
 
@@ -275,10 +275,10 @@ class SavedDataSwipeAndUndoInstrumentedTest {
     fun editAndShareRemainFunctionalWhileAnotherRowIsPendingUndo() {
         runBlocking {
             repository.insertSpeaker(
-                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Date(2_000L))
+                Speaker(name = "Alex Morgan", speechType = "TABLE TOPICS", duration = "01:30", createdAt = Instant.fromEpochMilliseconds(2_000L))
             )
             repository.insertSpeaker(
-                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Date(1_000L))
+                Speaker(name = "Sam Lee", speechType = "SPEECH", duration = "05:45", createdAt = Instant.fromEpochMilliseconds(1_000L))
             )
         }
 
@@ -469,9 +469,9 @@ class SavedDataRestoreSnackbarInstrumentedTest {
 
     @Test
     fun restoreFailedSnackbar_supersededByDeleteAnotherSpeaker_preservesUndoStackAndRestoresBoth() {
-        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Date(3_000L))
-        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Date(2_000L))
-        val carl = Speaker(id = 3, name = "Carl", speechType = "SPEECH", duration = "05:20", createdAt = Date(1_000L))
+        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Instant.fromEpochMilliseconds(3_000L))
+        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Instant.fromEpochMilliseconds(2_000L))
+        val carl = Speaker(id = 3, name = "Carl", speechType = "SPEECH", duration = "05:20", createdAt = Instant.fromEpochMilliseconds(1_000L))
         val dao = FakeInstrumentedSpeakerDao(listOf(ann, bob, carl))
         val viewModel = SpeechTimerViewModel(SpeakerRepository(dao))
 
@@ -521,9 +521,9 @@ class SavedDataRestoreSnackbarInstrumentedTest {
 
     @Test
     fun restoreFailedWhileEventSnackbarActive_afterEventSnackbarTimesOut_doesNotShowDeadUndo() {
-        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Date(3_000L))
-        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Date(2_000L))
-        val carl = Speaker(id = 3, name = "Carl", speechType = "SPEECH", duration = "05:20", createdAt = Date(1_000L))
+        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Instant.fromEpochMilliseconds(3_000L))
+        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Instant.fromEpochMilliseconds(2_000L))
+        val carl = Speaker(id = 3, name = "Carl", speechType = "SPEECH", duration = "05:20", createdAt = Instant.fromEpochMilliseconds(1_000L))
         val dao = FakeInstrumentedSpeakerDao(listOf(ann, bob, carl))
         val viewModel = SpeechTimerViewModel(SpeakerRepository(dao))
 
@@ -565,8 +565,8 @@ class SavedDataRestoreSnackbarInstrumentedTest {
 
     @Test
     fun restoreFailedSnackbar_timeoutWithoutSupersession_clearsUndoStackAndError() {
-        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Date(2_000L))
-        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Date(1_000L))
+        val ann = Speaker(id = 1, name = "Ann", speechType = "SPEECH", duration = "05:00", createdAt = Instant.fromEpochMilliseconds(2_000L))
+        val bob = Speaker(id = 2, name = "Bob", speechType = "SPEECH", duration = "05:10", createdAt = Instant.fromEpochMilliseconds(1_000L))
         val dao = FakeInstrumentedSpeakerDao(listOf(ann, bob))
         val viewModel = SpeechTimerViewModel(SpeakerRepository(dao))
 

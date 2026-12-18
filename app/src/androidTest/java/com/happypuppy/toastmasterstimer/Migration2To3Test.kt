@@ -17,7 +17,7 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.Date
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class Migration2To3Test {
@@ -107,7 +107,7 @@ class Migration2To3Test {
                     name = "Grace",
                     speechType = "SPEECH",
                     duration = "06:00",
-                    createdAt = Date(2_000L),
+                    createdAt = Instant.fromEpochMilliseconds(2_000L),
                     speechTypeId = "speech",
                     minSeconds = 300,
                     maxSeconds = 420,

@@ -4,13 +4,13 @@ import com.happypuppy.toastmasterstimer.data.database.repository.Speaker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.util.Date
+import kotlin.time.Instant
 
 /** Complements the sorting assertions in SpeechTimerViewModelTest with empty/tie/immutability cases. */
 class SortSpeakersTest {
 
     private fun speaker(id: Int, name: String, type: String = "SPEECH", at: Long = id * 1_000L) =
-        Speaker(id = id, name = name, speechType = type, duration = "01:00", createdAt = Date(at))
+        Speaker(id = id, name = name, speechType = type, duration = "01:00", createdAt = Instant.fromEpochMilliseconds(at))
 
     @Test
     fun emptyList_isEmptyForEveryOption() {
@@ -46,9 +46,8 @@ class SortSpeakersTest {
     }
 
     @Test
-    fun everyOption_hasADistinctNonZeroLabelRes() {
+    fun everyOption_hasADistinctLabelRes() {
         val labelResIds = SortOption.entries.map { it.labelRes }
-        assertTrue(labelResIds.all { it != 0 })
         assertEquals(labelResIds.size, labelResIds.toSet().size)
     }
 

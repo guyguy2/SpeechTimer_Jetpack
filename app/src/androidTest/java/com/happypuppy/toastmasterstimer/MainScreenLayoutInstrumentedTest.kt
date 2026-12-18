@@ -33,7 +33,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.Date
+import kotlin.time.Instant
 import kotlin.math.abs
 
 /**
@@ -47,10 +47,10 @@ class MainScreenLayoutInstrumentedTest {
     val rule = createComposeRule()
 
     private fun sampleSpeakers(): List<Speaker> = listOf(
-        Speaker(id = 1, name = "Oldest Speaker", speechType = "SPEECH", duration = "05:00", createdAt = Date(1_000L)),
-        Speaker(id = 2, name = "Third Recent", speechType = "EVALUATION", duration = "02:30", createdAt = Date(2_000L), phaseReached = TimerPhase.GREEN.name),
-        Speaker(id = 3, name = "Second Recent", speechType = "ICE BREAKER", duration = "04:45", createdAt = Date(3_000L), phaseReached = TimerPhase.YELLOW.name),
-        Speaker(id = 4, name = "Newest Speaker", speechType = "TABLE TOPICS", duration = "01:40", createdAt = Date(4_000L), phaseReached = TimerPhase.RED.name)
+        Speaker(id = 1, name = "Oldest Speaker", speechType = "SPEECH", duration = "05:00", createdAt = Instant.fromEpochMilliseconds(1_000L)),
+        Speaker(id = 2, name = "Third Recent", speechType = "EVALUATION", duration = "02:30", createdAt = Instant.fromEpochMilliseconds(2_000L), phaseReached = TimerPhase.GREEN.name),
+        Speaker(id = 3, name = "Second Recent", speechType = "ICE BREAKER", duration = "04:45", createdAt = Instant.fromEpochMilliseconds(3_000L), phaseReached = TimerPhase.YELLOW.name),
+        Speaker(id = 4, name = "Newest Speaker", speechType = "TABLE TOPICS", duration = "01:40", createdAt = Instant.fromEpochMilliseconds(4_000L), phaseReached = TimerPhase.RED.name)
     )
 
     @Test

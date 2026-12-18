@@ -12,6 +12,8 @@ import com.happypuppy.toastmasterstimer.ui.components.displayTitle
 import com.happypuppy.toastmasterstimer.ui.screens.SortOption
 import com.happypuppy.toastmasterstimer.ui.screens.SpeakerError
 import com.happypuppy.toastmasterstimer.ui.screens.SpeakerShareLabels
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.getString
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -19,7 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Verifies on the Android runtime that all Wave 5 string/plural resources, error messages,
+ * Verifies on the Android runtime that all string/plural resources, error messages,
  * sort options, speech types, and composable display titles resolve properly.
  */
 @RunWith(AndroidJUnit4::class)
@@ -32,26 +34,26 @@ class LocalizationResourcesTest {
         get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test
-    fun speechTypes_resolveAllLabelResourcesAndShareLabels() {
-        val resolved = SpeechType.entries.map { context.getString(it.labelRes) }
+    fun speechTypes_resolveAllLabelResourcesAndShareLabels() = runBlocking {
+        val resolved = SpeechType.entries.map { getString(it.labelRes) }
         assertTrue(resolved.all { it.isNotBlank() })
         assertEquals(resolved.size, resolved.toSet().size)
 
-        val shareLabels = SpeakerShareLabels.fromResources(context.resources)
+        val shareLabels = SpeakerShareLabels.resolve(useAndroidFooter = true)
         SpeechType.entries.forEach { type ->
-            assertEquals(context.getString(type.labelRes), shareLabels.speechTypeLabels[type.id])
+            assertEquals(getString(type.labelRes), shareLabels.speechTypeLabels[type.id])
         }
     }
 
     @Test
-    fun sortOptions_resolveDistinctNonBlankLabels() {
-        val labels = SortOption.entries.map { context.getString(it.labelRes) }
+    fun sortOptions_resolveDistinctNonBlankLabels() = runBlocking {
+        val labels = SortOption.entries.map { getString(it.labelRes) }
         assertTrue(labels.all { it.isNotBlank() })
         assertEquals(labels.size, labels.toSet().size)
     }
 
     @Test
-    fun speakerErrors_resolveDistinctNonBlankMessages() {
+    fun speakerErrors_resolveDistinctNonBlankMessages() = runBlocking {
         val errors = listOf(
             SpeakerError.LoadFailed,
             SpeakerError.SaveFailed,
@@ -60,7 +62,7 @@ class LocalizationResourcesTest {
             SpeakerError.DeleteAllFailed,
             SpeakerError.RestoreFailed
         )
-        val messages = errors.map { it.message.asString(context) }
+        val messages = errors.map { it.message.resolve() }
         assertTrue(messages.all { it.isNotBlank() })
         assertEquals(messages.size, messages.toSet().size)
     }

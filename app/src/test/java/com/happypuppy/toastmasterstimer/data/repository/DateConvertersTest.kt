@@ -3,7 +3,7 @@ package com.happypuppy.toastmasterstimer.data.repository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.util.Date
+import kotlin.time.Instant
 
 class DateConvertersTest {
 
@@ -11,17 +11,17 @@ class DateConvertersTest {
 
     @Test
     fun roundTrip_epochZero() {
-        val date = converters.fromTimestamp(0L)
-        assertEquals(Date(0L), date)
-        assertEquals(0L, converters.dateToTimestamp(date))
+        val instant = converters.fromTimestamp(0L)
+        assertEquals(Instant.fromEpochMilliseconds(0L), instant)
+        assertEquals(0L, converters.dateToTimestamp(instant))
     }
 
     @Test
     fun roundTrip_positiveTimestamp() {
         val timestamp = 1_763_848_608_123L
-        val date = converters.fromTimestamp(timestamp)
-        assertEquals(Date(timestamp), date)
-        assertEquals(timestamp, converters.dateToTimestamp(date))
+        val instant = converters.fromTimestamp(timestamp)
+        assertEquals(Instant.fromEpochMilliseconds(timestamp), instant)
+        assertEquals(timestamp, converters.dateToTimestamp(instant))
     }
 
     @Test

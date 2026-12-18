@@ -15,7 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.IOException
-import java.util.Date
+import kotlin.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SpeechTimerViewModelTest {
@@ -27,7 +27,7 @@ class SpeechTimerViewModelTest {
         id: Int,
         name: String,
         speechType: String = "SPEECH",
-        createdAt: Date = Date(id * 1_000L)
+        createdAt: Instant = Instant.fromEpochMilliseconds(id * 1_000L)
     ) = Speaker(
         id = id,
         name = name,
@@ -198,9 +198,9 @@ class SpeechTimerViewModelTest {
     @Test
     fun sortSpeakers_sortsCaseInsensitivelyAndByDate() {
         val speakers = listOf(
-            speaker(1, "charlie", speechType = "table topics", createdAt = Date(2_000L)),
-            speaker(2, "Alice", speechType = "Evaluation", createdAt = Date(3_000L)),
-            speaker(3, "bob", speechType = "SPEECH", createdAt = Date(1_000L))
+            speaker(1, "charlie", speechType = "table topics", createdAt = Instant.fromEpochMilliseconds(2_000L)),
+            speaker(2, "Alice", speechType = "Evaluation", createdAt = Instant.fromEpochMilliseconds(3_000L)),
+            speaker(3, "bob", speechType = "SPEECH", createdAt = Instant.fromEpochMilliseconds(1_000L))
         )
 
         assertEquals(
@@ -261,7 +261,7 @@ class SpeechTimerViewModelTest {
             name = "Ann",
             speechType = "EVALUATION",
             duration = "02:30",
-            createdAt = Date(12_345L),
+            createdAt = Instant.fromEpochMilliseconds(12_345L),
             speechTypeId = "evaluation",
             minSeconds = 120,
             maxSeconds = 180,
@@ -286,7 +286,7 @@ class SpeechTimerViewModelTest {
             name = "Ann",
             speechType = "SPEECH",
             duration = "05:30",
-            createdAt = Date(9_000L),
+            createdAt = Instant.fromEpochMilliseconds(9_000L),
             speechTypeId = "speech",
             minSeconds = 300,
             maxSeconds = 420,

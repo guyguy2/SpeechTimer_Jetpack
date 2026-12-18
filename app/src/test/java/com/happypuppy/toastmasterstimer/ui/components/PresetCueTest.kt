@@ -12,7 +12,7 @@ import com.happypuppy.toastmasterstimer.ui.theme.phaseColorSchemeFor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.util.Date
+import kotlin.time.Instant
 
 /**
  * Unit tests for Wave 7 preset G/Y/R cue formatting, recent speaker slicing, and cue-dot contrast.
@@ -53,10 +53,10 @@ class PresetCueTest {
     fun recentSpeakers_returnsAtMostThreeSortedNewestFirst() {
         assertTrue(recentSpeakers(emptyList()).isEmpty())
 
-        val older = Speaker(id = 1, name = "Older", speechType = "SPEECH", duration = "05:00", createdAt = Date(1_000L))
-        val mid = Speaker(id = 2, name = "Mid", speechType = "SPEECH", duration = "05:30", createdAt = Date(3_000L))
-        val newest = Speaker(id = 3, name = "Newest", speechType = "SPEECH", duration = "06:00", createdAt = Date(4_000L))
-        val oldest = Speaker(id = 4, name = "Oldest", speechType = "SPEECH", duration = "05:10", createdAt = Date(500L))
+        val older = Speaker(id = 1, name = "Older", speechType = "SPEECH", duration = "05:00", createdAt = Instant.fromEpochMilliseconds(1_000L))
+        val mid = Speaker(id = 2, name = "Mid", speechType = "SPEECH", duration = "05:30", createdAt = Instant.fromEpochMilliseconds(3_000L))
+        val newest = Speaker(id = 3, name = "Newest", speechType = "SPEECH", duration = "06:00", createdAt = Instant.fromEpochMilliseconds(4_000L))
+        val oldest = Speaker(id = 4, name = "Oldest", speechType = "SPEECH", duration = "05:10", createdAt = Instant.fromEpochMilliseconds(500L))
 
         val sliced = recentSpeakers(listOf(older, oldest, newest, mid))
 

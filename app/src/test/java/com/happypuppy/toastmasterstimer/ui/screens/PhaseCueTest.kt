@@ -1,6 +1,14 @@
 package com.happypuppy.toastmasterstimer.ui.screens
 
-import com.happypuppy.toastmasterstimer.R
+import com.happypuppy.toastmasterstimer.resources.Res
+import com.happypuppy.toastmasterstimer.resources.phase_label_before_green
+import com.happypuppy.toastmasterstimer.resources.phase_label_green
+import com.happypuppy.toastmasterstimer.resources.phase_label_red
+import com.happypuppy.toastmasterstimer.resources.phase_label_yellow
+import com.happypuppy.toastmasterstimer.resources.phase_spoken_before_green
+import com.happypuppy.toastmasterstimer.resources.phase_spoken_green
+import com.happypuppy.toastmasterstimer.resources.phase_spoken_red
+import com.happypuppy.toastmasterstimer.resources.phase_spoken_yellow
 import com.happypuppy.toastmasterstimer.util.TimerPhase
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -21,14 +29,14 @@ class PhaseCueTest {
 
     @Test
     fun phasesMapToTheirStrings() {
-        assertEquals(R.string.phase_label_before_green, phaseCue(TimerPhase.BEFORE_GREEN).labelRes)
-        assertEquals(R.string.phase_label_green, phaseCue(TimerPhase.GREEN).labelRes)
-        assertEquals(R.string.phase_label_yellow, phaseCue(TimerPhase.YELLOW).labelRes)
-        assertEquals(R.string.phase_label_red, phaseCue(TimerPhase.RED).labelRes)
-        assertEquals(R.string.phase_spoken_before_green, phaseCue(TimerPhase.BEFORE_GREEN).spokenRes)
-        assertEquals(R.string.phase_spoken_green, phaseCue(TimerPhase.GREEN).spokenRes)
-        assertEquals(R.string.phase_spoken_yellow, phaseCue(TimerPhase.YELLOW).spokenRes)
-        assertEquals(R.string.phase_spoken_red, phaseCue(TimerPhase.RED).spokenRes)
+        assertEquals(Res.string.phase_label_before_green, phaseCue(TimerPhase.BEFORE_GREEN).labelRes)
+        assertEquals(Res.string.phase_label_green, phaseCue(TimerPhase.GREEN).labelRes)
+        assertEquals(Res.string.phase_label_yellow, phaseCue(TimerPhase.YELLOW).labelRes)
+        assertEquals(Res.string.phase_label_red, phaseCue(TimerPhase.RED).labelRes)
+        assertEquals(Res.string.phase_spoken_before_green, phaseCue(TimerPhase.BEFORE_GREEN).spokenRes)
+        assertEquals(Res.string.phase_spoken_green, phaseCue(TimerPhase.GREEN).spokenRes)
+        assertEquals(Res.string.phase_spoken_yellow, phaseCue(TimerPhase.YELLOW).spokenRes)
+        assertEquals(Res.string.phase_spoken_red, phaseCue(TimerPhase.RED).spokenRes)
     }
 
     @Test
