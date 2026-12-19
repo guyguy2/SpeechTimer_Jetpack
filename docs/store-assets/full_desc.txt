@@ -1,5 +1,7 @@
 A clean, distraction-free speech timer built for Toastmasters meetings, presentations, and public speaking practice. The full screen smoothly transitions through Green, Yellow, and Red phases so speakers can see their timing from across the room.
 
+100% offline-first and ad-free - no ads, no accounts, and no internet required.
+
 BUILT FOR SPEAKERS AND MEETING TIMERS
 - Act as the official Timer at Toastmasters meetings
 - Practice speeches, pitches, and presentations on your own
