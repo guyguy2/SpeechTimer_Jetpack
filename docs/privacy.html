@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy - Simple Speech Timer</title>
-  <meta name="description" content="Privacy Policy for the Simple Speech Timer Android app by HappyPuppyApps.">
+  <meta name="description" content="Privacy Policy for the Simple Speech Timer app for Android and iOS by HappyPuppyApps.">
   <style>
     :root {
       color-scheme: light dark;
@@ -97,11 +97,11 @@
 </head>
 <body>
   <main>
-    <div class="badge">HappyPuppyApps &middot; 100% Offline Android App</div>
+    <div class="badge">HappyPuppyApps &middot; 100% Offline App (Android &amp; iOS)</div>
     <h1>Simple Speech Timer - Privacy Policy</h1>
     <p class="meta">
-      <strong>Package:</strong> <code>com.happypuppy.toastmasterstimer</code><br>
-      <strong>Effective date:</strong> 2026-12-04 &middot; <strong>Last updated:</strong> 2026-12-04
+      <strong>Package / Bundle ID:</strong> <code>com.happypuppy.toastmasterstimer</code> (Android) &middot; <code>com.happypuppy.speechtimer</code> (iOS)<br>
+      <strong>Effective date:</strong> 2026-12-04 &middot; <strong>Last updated:</strong> 2026-12-22
     </p>
 
     <hr>
@@ -127,8 +127,8 @@
     <p>
       <strong>None automatically.</strong> Because we collect nothing and have no network access, we
       never transmit or share any data with third parties. If you choose to share a single speaker
-      result or meeting timing report, the app hands that text to Android&rsquo;s standard system
-      share sheet only when you explicitly tap Share.
+      result or meeting timing report, the app hands that text to your device&rsquo;s standard system
+      share sheet (Android or iOS) only when you explicitly tap Share.
     </p>
 
     <h2>Data Stored Locally on Your Device</h2>
@@ -137,24 +137,24 @@
     </p>
     <ul>
       <li><strong>Room database:</strong> saved speaker names, speech types, target ranges, elapsed times, phases reached, and dates.</li>
-      <li><strong>DataStore preferences:</strong> sound and vibration alert settings, Keep Screen On preference, custom timer presets, theme choice, and Material You dynamic color setting.</li>
+      <li><strong>DataStore preferences:</strong> sound and vibration alert settings, Keep Screen On preference, custom timer presets, theme choice, and Material You dynamic color setting (Android).</li>
     </ul>
     <p>
       You can edit or delete speaker records in the app or erase all local data at any time by
-      clearing app storage in Android Settings or uninstalling the app.
+      uninstalling the app (or clearing app storage in Android Settings).
     </p>
 
     <h2>Permissions</h2>
-    <p>Simple Speech Timer requests only the minimal local permission needed for optional haptic phase alerts:</p>
+    <p>Simple Speech Timer requests no network, location, camera, microphone, contacts, or storage permissions. On Android, it declares only the minimal local permission needed for optional haptic phase alerts:</p>
     <ul>
-      <li><code>VIBRATE</code> - provides optional vibration alerts when timing phases transition to Green, Yellow, or Red.</li>
+      <li><code>VIBRATE</code> (Android) - provides optional vibration alerts when timing phases transition to Green, Yellow, or Red.</li>
     </ul>
-    <p>The app does <strong>not</strong> request <code>INTERNET</code> or any other sensitive permission.</p>
+    <p>On iOS, haptic feedback uses system haptics and requires no permission prompts. The app does <strong>not</strong> request internet access or any sensitive permissions on either platform.</p>
 
     <h2>Third-Party Libraries</h2>
     <p>
-      Simple Speech Timer is built exclusively with offline open-source Android libraries
-      (Jetpack Compose, Material 3, Room, Koin, DataStore, Navigation Compose, and Kotlin
+      Simple Speech Timer is built exclusively with offline open-source libraries
+      (Compose Multiplatform, Material 3, Room, Koin, DataStore, Navigation Compose, and Kotlin
       Coroutines). None of these components make network requests or collect user data.
     </p>
 
