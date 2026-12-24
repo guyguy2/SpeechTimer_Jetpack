@@ -19,6 +19,11 @@ interface StoreReviewOpener {
     fun openStoreReview()
 }
 
+interface ExternalLinkOpener {
+    fun openUrl(url: String, onError: () -> Unit)
+    fun openStoreReview(onError: () -> Unit)
+}
+
 interface ShareController {
     fun shareText(text: String, chooserTitle: String): Boolean
 }
@@ -26,7 +31,8 @@ interface ShareController {
 @Immutable
 data class PlatformCapabilities(
     val supportsDynamicColor: Boolean,
-    val useAndroidShareFooter: Boolean = false
+    val useAndroidShareFooter: Boolean = false,
+    val isIos: Boolean = false
 )
 
 @Immutable
@@ -34,7 +40,8 @@ data class PlatformServices(
     val appVersion: AppVersionProvider,
     val storeReview: StoreReviewOpener,
     val share: ShareController,
-    val capabilities: PlatformCapabilities
+    val capabilities: PlatformCapabilities,
+    val externalLink: ExternalLinkOpener = NoOpExternalLinkOpener
 )
 
 object FallbackAppVersionProvider : AppVersionProvider {
@@ -44,6 +51,11 @@ object FallbackAppVersionProvider : AppVersionProvider {
 
 object NoOpStoreReviewOpener : StoreReviewOpener {
     override fun openStoreReview() = Unit
+}
+
+object NoOpExternalLinkOpener : ExternalLinkOpener {
+    override fun openUrl(url: String, onError: () -> Unit) = Unit
+    override fun openStoreReview(onError: () -> Unit) = Unit
 }
 
 object NoOpShareController : ShareController {
@@ -56,6 +68,10 @@ val LocalAppVersionProvider = staticCompositionLocalOf<AppVersionProvider> {
 
 val LocalStoreReviewOpener = staticCompositionLocalOf<StoreReviewOpener> {
     NoOpStoreReviewOpener
+}
+
+val LocalExternalLinkOpener = staticCompositionLocalOf<ExternalLinkOpener> {
+    NoOpExternalLinkOpener
 }
 
 val LocalShareController = staticCompositionLocalOf<ShareController> {

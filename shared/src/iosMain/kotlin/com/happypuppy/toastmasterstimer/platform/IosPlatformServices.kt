@@ -18,6 +18,7 @@ import platform.Foundation.NSDateFormatterShortStyle
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSRecursiveLock
+import platform.Foundation.NSURL
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.StoreKit.SKStoreReviewController
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
@@ -58,11 +59,40 @@ class IosAppVersionProvider : AppVersionProvider {
             ?: "1"
 }
 
+private const val APPLE_APP_ID = ""
+
 class IosStoreReviewOpener : StoreReviewOpener {
     override fun openStoreReview() {
+        IosExternalLinkOpener().openStoreReview(onError = {})
+    }
+}
+
+class IosExternalLinkOpener : ExternalLinkOpener {
+    override fun openUrl(url: String, onError: () -> Unit) {
+        val nsUrl = NSURL.URLWithString(url)
+        if (nsUrl == null) {
+            onError()
+            return
+        }
+        UIApplication.sharedApplication.openURL(
+            url = nsUrl,
+            options = emptyMap<Any?, Any?>(),
+            completionHandler = { opened ->
+                if (!opened) onError()
+            }
+        )
+    }
+
+    override fun openStoreReview(onError: () -> Unit) {
+        if (APPLE_APP_ID.isNotBlank()) {
+            openUrl("https://apps.apple.com/app/id$APPLE_APP_ID?action=write-review", onError)
+            return
+        }
         val activeScene = activeWindowScene()
         if (activeScene != null) {
             SKStoreReviewController.requestReviewInScene(activeScene)
+        } else {
+            onError()
         }
     }
 }
@@ -118,8 +148,10 @@ actual fun rememberPlatformServices(): PlatformServices = remember {
         share = IosShareController(),
         capabilities = PlatformCapabilities(
             supportsDynamicColor = false,
-            useAndroidShareFooter = false
-        )
+            useAndroidShareFooter = false,
+            isIos = true
+        ),
+        externalLink = IosExternalLinkOpener()
     )
 }
 

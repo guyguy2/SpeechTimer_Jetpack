@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import com.happypuppy.toastmasterstimer.data.preferences.AppTheme
 import com.happypuppy.toastmasterstimer.data.preferences.DataStoreManager
 import com.happypuppy.toastmasterstimer.platform.LocalAppVersionProvider
+import com.happypuppy.toastmasterstimer.platform.LocalExternalLinkOpener
 import com.happypuppy.toastmasterstimer.platform.LocalPlatformCapabilities
 import com.happypuppy.toastmasterstimer.platform.LocalShareController
 import com.happypuppy.toastmasterstimer.platform.LocalStoreReviewOpener
@@ -128,6 +129,7 @@ fun SimpleSpeechTimerTheme(
         LocalIsDarkTheme provides useDarkTheme,
         LocalAppVersionProvider provides platformServices.appVersion,
         LocalStoreReviewOpener provides platformServices.storeReview,
+        LocalExternalLinkOpener provides platformServices.externalLink,
         LocalShareController provides platformServices.share,
         LocalPlatformCapabilities provides platformServices.capabilities
     ) {

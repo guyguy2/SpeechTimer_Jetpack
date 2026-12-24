@@ -108,16 +108,20 @@ class DialogRotationTest {
     }
 
     @Test
-    fun aboutDialog_survivesRotation() {
+    fun aboutScreen_andLicensesDialog_surviveRotation() {
         rule.waitForText("Table Topics")
         rule.onNodeWithContentDescription("Settings").performClick()
-        rule.waitForText("About")
-        rule.onNodeWithText("About").performClick()
         rule.waitForText("About Simple Speech Timer")
+        rule.onNodeWithText("About Simple Speech Timer").performClick()
+        rule.waitForText("Privacy Policy")
+        rule.onNodeWithText("Open-source licenses").performClick()
+        rule.waitForText("Close")
 
         recreate()
 
-        rule.waitForText("About Simple Speech Timer")
+        rule.waitForText("Close")
+        rule.onNodeWithText("Close").performClick()
+        rule.waitForText("Privacy Policy")
     }
 
     @Test

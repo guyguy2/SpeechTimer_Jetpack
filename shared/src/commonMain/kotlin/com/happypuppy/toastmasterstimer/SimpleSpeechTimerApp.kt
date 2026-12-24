@@ -14,6 +14,7 @@ import com.happypuppy.toastmasterstimer.navigation.Screen
 import com.happypuppy.toastmasterstimer.navigation.Screen.SavedDataScreen
 import com.happypuppy.toastmasterstimer.navigation.SpeechTimerNavigationShell
 import com.happypuppy.toastmasterstimer.navigation.TimerRoute
+import com.happypuppy.toastmasterstimer.ui.screens.AboutScreen
 import com.happypuppy.toastmasterstimer.ui.screens.MainScreen
 import com.happypuppy.toastmasterstimer.ui.screens.SavedDataScreen
 import com.happypuppy.toastmasterstimer.ui.screens.SettingsScreen
@@ -69,6 +70,9 @@ fun NavGraph(navController: NavHostController, koinViewModel: SpeechTimerViewMod
         }
         composable(Screen.Settings.route) {
             SettingsScreen(navController)
+        }
+        composable(Screen.About.route) {
+            AboutScreen(onNavigateBack = { navController.navigateUp() })
         }
         composable<TimerRoute> { backStackEntry ->
             val route = backStackEntry.toRoute<TimerRoute>()

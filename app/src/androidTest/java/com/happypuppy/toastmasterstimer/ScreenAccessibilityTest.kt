@@ -152,6 +152,16 @@ class ScreenAccessibilityTest {
     }
 
     @Test
+    fun about_passesAccessibilityChecks() {
+        waitForText("Table Topics")
+        rule.onNodeWithContentDescription("Settings").performClick()
+        waitForText("About Simple Speech Timer")
+        rule.onNodeWithText("About Simple Speech Timer").performClick()
+        waitForText("Privacy Policy")
+        checkAllWindows()
+    }
+
+    @Test
     fun saveDialog_passesAccessibilityChecks() {
         waitForText("Table Topics")
         rule.onNodeWithText("Table Topics").performClick()

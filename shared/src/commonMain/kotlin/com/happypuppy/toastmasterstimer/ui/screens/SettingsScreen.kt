@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,11 +25,11 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -40,15 +41,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -63,29 +60,25 @@ import androidx.navigation.NavHostController
 import com.happypuppy.toastmasterstimer.alert.AlertVibration
 import com.happypuppy.toastmasterstimer.data.preferences.AppTheme
 import com.happypuppy.toastmasterstimer.data.preferences.DataStoreManager
+import com.happypuppy.toastmasterstimer.navigation.Screen
 import com.happypuppy.toastmasterstimer.platform.LocalAppVersionProvider
 import com.happypuppy.toastmasterstimer.platform.LocalPlatformCapabilities
 import com.happypuppy.toastmasterstimer.platform.LocalStoreReviewOpener
 import com.happypuppy.toastmasterstimer.platform.rememberAlertPlayer
 import com.happypuppy.toastmasterstimer.resources.Res
+import com.happypuppy.toastmasterstimer.resources.about_rate_app
+import com.happypuppy.toastmasterstimer.resources.about_rate_app_ios
+import com.happypuppy.toastmasterstimer.resources.about_version_format
 import com.happypuppy.toastmasterstimer.resources.common_back
-import com.happypuppy.toastmasterstimer.resources.common_ok
 import com.happypuppy.toastmasterstimer.resources.dark_mode_24px
 import com.happypuppy.toastmasterstimer.resources.happy_puppy_logo_badge
-import com.happypuppy.toastmasterstimer.resources.happy_puppy_logo_mark
 import com.happypuppy.toastmasterstimer.resources.light_mode_24px
-import com.happypuppy.toastmasterstimer.resources.settings_about
-import com.happypuppy.toastmasterstimer.resources.settings_about_copyright
-import com.happypuppy.toastmasterstimer.resources.settings_about_description
-import com.happypuppy.toastmasterstimer.resources.settings_about_rights
 import com.happypuppy.toastmasterstimer.resources.settings_about_title
-import com.happypuppy.toastmasterstimer.resources.settings_about_version
 import com.happypuppy.toastmasterstimer.resources.settings_dynamic_color
 import com.happypuppy.toastmasterstimer.resources.settings_dynamic_color_description
 import com.happypuppy.toastmasterstimer.resources.settings_foreground_only_note
 import com.happypuppy.toastmasterstimer.resources.settings_keep_screen_on
 import com.happypuppy.toastmasterstimer.resources.settings_keep_screen_on_description
-import com.happypuppy.toastmasterstimer.resources.settings_rate_app
 import com.happypuppy.toastmasterstimer.resources.settings_sound
 import com.happypuppy.toastmasterstimer.resources.settings_sound_description
 import com.happypuppy.toastmasterstimer.resources.settings_stop_sound
@@ -137,8 +130,6 @@ fun SettingsScreen(navController: NavHostController) {
     )
     val isSoundPlaying by alertPlayer.isSoundPlaying.collectAsStateWithLifecycle()
 
-    var showAboutDialog by rememberSaveable { mutableStateOf(false) }
-
     SettingsScreenContent(
         currentTheme = currentTheme,
         dynamicColorEnabled = dynamicColorEnabled,
@@ -179,12 +170,8 @@ fun SettingsScreen(navController: NavHostController) {
         onTestSound = { alertPlayer.playSound() },
         onStopSound = { alertPlayer.stopSound() },
         onRateApp = { storeReviewOpener.openStoreReview() },
-        onOpenAbout = { showAboutDialog = true }
+        onOpenAbout = { navController.navigate(Screen.About.route) }
     )
-
-    if (showAboutDialog) {
-        AboutDialog(onDismiss = { showAboutDialog = false })
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -484,11 +471,13 @@ fun SettingSwitch(
 
 @Composable
 fun RateAppSetting(onClick: () -> Unit) {
+    val isIos = LocalPlatformCapabilities.current.isIos
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clickable(onClick = onClick)
+            .defaultMinSize(minHeight = 56.dp)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -501,19 +490,30 @@ fun RateAppSetting(onClick: () -> Unit) {
             tint = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = stringResource(Res.string.settings_rate_app),
-            style = MaterialTheme.typography.titleMedium
+            text = stringResource(
+                if (isIos) Res.string.about_rate_app_ios else Res.string.about_rate_app
+            ),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f)
+        )
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp)
         )
     }
 }
 
 @Composable
 fun AboutSetting(onClick: () -> Unit) {
+    val versionInfo = LocalAppVersionProvider.current.fullVersionInfo
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clickable(onClick = onClick)
+            .defaultMinSize(minHeight = 56.dp)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -525,56 +525,23 @@ fun AboutSetting(onClick: () -> Unit) {
                 .size(24.dp),
             tint = MaterialTheme.colorScheme.primary
         )
-        Text(
-            text = stringResource(Res.string.settings_about),
-            style = MaterialTheme.typography.titleMedium
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(Res.string.settings_about_title),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = stringResource(Res.string.about_version_format, versionInfo),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp)
         )
     }
-}
-
-@Composable
-fun AboutDialog(onDismiss: () -> Unit) {
-    val versionInfo = LocalAppVersionProvider.current.fullVersionInfo
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = {
-            Image(
-                painter = painterResource(Res.drawable.happy_puppy_logo_mark),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.height(40.dp)
-            )
-        },
-        title = { Text(stringResource(Res.string.settings_about_title)) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(stringResource(Res.string.settings_about_description))
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Row {
-                    Text(
-                        text = stringResource(Res.string.settings_about_version),
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(versionInfo)
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(stringResource(Res.string.settings_about_copyright))
-                Text(stringResource(Res.string.settings_about_rights))
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(Res.string.common_ok))
-            }
-        }
-    )
 }

@@ -43,6 +43,24 @@ class AndroidAppVersionProvider(private val context: Context) : AppVersionProvid
 
 class AndroidStoreReviewOpener(private val context: Context) : StoreReviewOpener {
     override fun openStoreReview() {
+        AndroidExternalLinkOpener(context).openStoreReview(onError = {})
+    }
+}
+
+class AndroidExternalLinkOpener(private val context: Context) : ExternalLinkOpener {
+    override fun openUrl(url: String, onError: () -> Unit) {
+        val webIntent = Intent(Intent.ACTION_VIEW).apply {
+            data = url.toUri()
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            context.startActivity(webIntent)
+        } catch (_: ActivityNotFoundException) {
+            onError()
+        }
+    }
+
+    override fun openStoreReview(onError: () -> Unit) {
         val marketIntent = Intent(Intent.ACTION_VIEW).apply {
             data = "market://details?id=${context.packageName}".toUri()
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -50,15 +68,10 @@ class AndroidStoreReviewOpener(private val context: Context) : StoreReviewOpener
         try {
             context.startActivity(marketIntent)
         } catch (_: ActivityNotFoundException) {
-            val webIntent = Intent(Intent.ACTION_VIEW).apply {
-                data = "https://play.google.com/store/apps/details?id=${context.packageName}".toUri()
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            try {
-                context.startActivity(webIntent)
-            } catch (_: ActivityNotFoundException) {
-                // No store or browser installed to handle the intent
-            }
+            openUrl(
+                url = "https://play.google.com/store/apps/details?id=${context.packageName}",
+                onError = onError
+            )
         }
     }
 }
@@ -87,14 +100,17 @@ class AndroidShareController(private val context: Context) : ShareController {
 actual fun rememberPlatformServices(): PlatformServices {
     val context = LocalContext.current
     return remember(context) {
+        val appContext = context.applicationContext ?: context
         PlatformServices(
-            appVersion = AndroidAppVersionProvider(context),
-            storeReview = AndroidStoreReviewOpener(context),
+            appVersion = AndroidAppVersionProvider(appContext),
+            storeReview = AndroidStoreReviewOpener(appContext),
             share = AndroidShareController(context),
             capabilities = PlatformCapabilities(
                 supportsDynamicColor = true,
-                useAndroidShareFooter = true
-            )
+                useAndroidShareFooter = true,
+                isIos = false
+            ),
+            externalLink = AndroidExternalLinkOpener(appContext)
         )
     }
 }
