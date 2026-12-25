@@ -314,7 +314,10 @@ fun AboutScreen(
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
                         text = stringResource(Res.string.about_licenses_body),
                         style = MaterialTheme.typography.bodyMedium,

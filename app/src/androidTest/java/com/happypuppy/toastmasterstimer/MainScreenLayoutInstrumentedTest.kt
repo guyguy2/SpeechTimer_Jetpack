@@ -227,7 +227,67 @@ class MainScreenLayoutInstrumentedTest {
                 (0 until layout.lineCount).none { layout.isLineEllipsized(it) }
             )
         }
+
+        val appTitleResults = mutableListOf<TextLayoutResult>()
+        rule.onNodeWithText("Simple Speech Timer").fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult]
+            .action!!.invoke(appTitleResults)
+        val appTitleLayout = appTitleResults.first()
+        assertTrue("TopAppBar title clipped vertically at 2.0x", !appTitleLayout.didOverflowHeight)
+        assertTrue(
+            "TopAppBar title ellipsized at 2.0x font scale",
+            (0 until appTitleLayout.lineCount).none { appTitleLayout.isLineEllipsized(it) }
+        )
+
         rule.onNodeWithText("Timing color guide").assertExists()
+    }
+
+    @Test
+    fun fontScale2_0_recentSpeechCardAllowsTwoLinesWithoutClippingOrEllipsizing() {
+        val longSpeakers = listOf(
+            Speaker(
+                id = 1,
+                name = "Alexandria Montgomery",
+                speechType = "SPEECH",
+                duration = "06:15",
+                createdAt = Instant.fromEpochMilliseconds(4_000L),
+                phaseReached = TimerPhase.GREEN.name
+            )
+        )
+        rule.setContent {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.WindowSize(DpSize(360.dp, 800.dp)) then
+                    DeviceConfigurationOverride.FontScale(2.0f)
+            ) {
+                SimpleSpeechTimerTheme(themePreference = AppTheme.LIGHT, dynamicColor = false) {
+                    MainScreenContent(
+                        speakers = longSpeakers,
+                        useTwoColumnPresets = false,
+                        onPresetClick = {},
+                        onOpenSavedData = {},
+                        onOpenSettings = {}
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+
+        listOf(
+            "Alexandria Montgomery",
+            "Prepared Speech",
+            "Green: minimum reached",
+            "06:15"
+        ).forEach { label ->
+            val results = mutableListOf<TextLayoutResult>()
+            rule.onNodeWithText(label).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult]
+                .action!!.invoke(results)
+            val layout = results.first()
+            assertTrue("$label clipped vertically at 2.0x", !layout.didOverflowHeight)
+            assertTrue("$label exceeded 2 lines (${layout.lineCount})", layout.lineCount <= 2)
+            assertTrue(
+                "$label ellipsized at 2.0x font scale",
+                (0 until layout.lineCount).none { layout.isLineEllipsized(it) }
+            )
+        }
     }
 
     @Test

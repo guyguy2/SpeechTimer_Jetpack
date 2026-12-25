@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -79,6 +80,19 @@ class TypographyGuardTest {
             val weight = style.fontWeight?.weight ?: FontWeight.Normal.weight
             assertTrue("$name weight ($weight) must be >= 400 for dark-mode legibility", weight >= 400)
         }
+    }
+
+    @Test
+    fun all15Slots_enforceMinimum12SpFontSize() {
+        (displaySlots + bodyAndLabelSlots).forEach { (name, style) ->
+            assertTrue("$name must define explicit sp fontSize", style.fontSize.isSp)
+            assertTrue(
+                "$name fontSize (${style.fontSize}) must be >= 12.sp",
+                style.fontSize.value >= 12f,
+            )
+        }
+        assertEquals(12.sp, appTypography.labelSmall.fontSize)
+        assertEquals(16.sp, appTypography.labelSmall.lineHeight)
     }
 
     @Test

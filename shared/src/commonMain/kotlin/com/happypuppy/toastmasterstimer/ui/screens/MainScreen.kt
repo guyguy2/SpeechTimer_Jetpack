@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -93,6 +94,28 @@ import org.koin.compose.viewmodel.koinViewModel
 
 const val MAX_RECENT_SPEAKERS = 3
 const val MAIN_CONTENT_COLUMN_TAG = "main_content_column"
+private const val MAIN_TOP_BAR_MIN_FONT_SP = 14f
+private const val MAIN_TOP_BAR_STEP_SP = 1f
+
+/**
+ * Scales the TopAppBar auto-size minimum font size down by [fontScale] so the visual floor stays
+ * around [baseMinSp] dp at large system font scales (such as 2.0x) instead of ellipsizing the
+ * app title.
+ */
+fun scaledMainTopBarMinFontSize(
+    fontScale: Float,
+    maxFontSize: TextUnit,
+    baseMinSp: Float = MAIN_TOP_BAR_MIN_FONT_SP
+): TextUnit {
+    val safeFontScale = fontScale.coerceAtLeast(1f)
+    val scaledMinSp = baseMinSp / safeFontScale
+    return minOf(maxFontSize.value, scaledMinSp).sp
+}
+
+fun scaledMainTopBarStepSize(
+    fontScale: Float,
+    baseStepSp: Float = MAIN_TOP_BAR_STEP_SP
+): TextUnit = (baseStepSp / fontScale.coerceAtLeast(1f)).coerceAtLeast(0.25f).sp
 
 /** Returns up to [limit] most recent speakers ordered newest-first. */
 fun recentSpeakers(speakers: List<Speaker>, limit: Int = MAX_RECENT_SPEAKERS): List<Speaker> =
@@ -164,6 +187,7 @@ fun MainScreenContent(
                 title = {
                     val titleStyle = MaterialTheme.typography.titleLarge
                     val contentColor = LocalContentColor.current
+                    val fontScale = LocalDensity.current.fontScale
                     BasicText(
                         text = stringResource(Res.string.app_name),
                         style = titleStyle.copy(
@@ -173,9 +197,9 @@ fun MainScreenContent(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         autoSize = TextAutoSize.StepBased(
-                            minFontSize = 14.sp,
+                            minFontSize = scaledMainTopBarMinFontSize(fontScale, titleStyle.fontSize),
                             maxFontSize = titleStyle.fontSize,
-                            stepSize = 1.sp
+                            stepSize = scaledMainTopBarStepSize(fontScale)
                         )
                     )
                 },
@@ -433,14 +457,14 @@ private fun RecentSpeechCard(
                     text = speaker.name,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = displaySpeechType,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (phase != null) {
@@ -462,7 +486,7 @@ private fun RecentSpeechCard(
                             text = stringResource(cue.labelRes),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -536,7 +560,7 @@ private fun TimingGuideRow(
         PhaseIndicatorIcon(icon = icon, tint = tint)
         Text(
             text = text,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }

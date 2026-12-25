@@ -3,12 +3,16 @@ package com.happypuppy.toastmasterstimer.ui.screens
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialogDefaults
@@ -89,7 +93,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun TimerScreen(
     navController: NavHostController,
@@ -287,6 +291,8 @@ fun TimerScreen(
         )
 
         if (showLeaveDialog) {
+            // Built from BasicAlertDialog so Stay comes before Leave in TalkBack traversal
+            // (stock AlertDialog orders confirmButton first for screen readers).
             BasicAlertDialog(onDismissRequest = { showLeaveDialog = false }) {
                 Surface(
                     shape = AlertDialogDefaults.shape,
@@ -294,7 +300,11 @@ fun TimerScreen(
                     tonalElevation = AlertDialogDefaults.TonalElevation,
                     modifier = Modifier.widthIn(min = 280.dp, max = 560.dp)
                 ) {
-                    Column(modifier = Modifier.padding(24.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .verticalScroll(rememberScrollState())
+                            .padding(24.dp)
+                    ) {
                         Text(
                             text = stringResource(Res.string.timer_leave_title),
                             style = MaterialTheme.typography.headlineSmall,
@@ -307,7 +317,11 @@ fun TimerScreen(
                             color = AlertDialogDefaults.textContentColor
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        Row(modifier = Modifier.align(Alignment.End)) {
+                        FlowRow(
+                            modifier = Modifier.align(Alignment.End),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             TextButton(onClick = { showLeaveDialog = false }) {
                                 Text(stringResource(Res.string.timer_leave_stay))
                             }
