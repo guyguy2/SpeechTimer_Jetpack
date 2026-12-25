@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.SystemClock
+
+actual fun defaultElapsedRealtimeMs(): Long = SystemClock.elapsedRealtime()
 
 /**
  * Utility class to get app version information without direct BuildConfig dependency.

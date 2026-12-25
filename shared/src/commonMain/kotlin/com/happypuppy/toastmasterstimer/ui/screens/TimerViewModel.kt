@@ -51,8 +51,8 @@ data class TimerUiState(
 data class TimerSnapshot(val elapsedMs: Long)
 
 /**
- * Holds timer state across configuration changes and tracks elapsed time from a
- * monotonic clock (`TimeSource.Monotonic`) so the timer does not drift, preserves sub-second
+ * Holds timer state across configuration changes and tracks elapsed time from a boot-relative
+ * monotonic clock (`defaultElapsedRealtimeMs`) so the timer does not drift, preserves sub-second
  * progress across pause/resume, and survives background delays. Clock state is mirrored into
  * [savedStateHandle] so the timer can be rebuilt after process death.
  */

@@ -1,11 +1,7 @@
 package com.happypuppy.toastmasterstimer.util
 
-import kotlin.time.TimeSource
-
-private val monotonicOrigin = TimeSource.Monotonic.markNow()
-
-/** Monotonic elapsed milliseconds since app process start, safe across Android and iOS. */
-fun defaultElapsedRealtimeMs(): Long = monotonicOrigin.elapsedNow().inWholeMilliseconds
+/** Boot-relative monotonic elapsed milliseconds, safe across process death and deep sleep. */
+expect fun defaultElapsedRealtimeMs(): Long
 
 /** Formats non-negative elapsed seconds as zero-padded `"MM:SS"`. */
 fun formatTime(seconds: Int): String {

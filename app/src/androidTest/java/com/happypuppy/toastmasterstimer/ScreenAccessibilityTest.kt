@@ -144,6 +144,17 @@ class ScreenAccessibilityTest {
     }
 
     @Test
+    fun sortDialog_passesAccessibilityChecks() {
+        runBlocking { repository.insertSpeaker(Speaker(name = "Ann", speechType = "SPEECH", duration = "05:10")) }
+        waitForText("Table Topics")
+        rule.onNodeWithText("Saved Data").performClick()
+        waitForText("Ann")
+        rule.onNodeWithContentDescription("Sort Options").performClick()
+        waitForText("Sort By")
+        checkAllWindows()
+    }
+
+    @Test
     fun settings_passesAccessibilityChecks() {
         waitForText("Table Topics")
         rule.onNodeWithContentDescription("Settings").performClick()

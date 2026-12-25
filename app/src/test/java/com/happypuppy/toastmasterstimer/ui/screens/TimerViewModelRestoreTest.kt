@@ -124,6 +124,19 @@ class TimerViewModelRestoreTest {
     }
 
     @Test
+    fun runningHandle_restoresWithRealisticDeviceBootUptime() = runTimerTest {
+        // Simulates a device booted 1 hour ago (3,600,000 ms), timer started at 1:00:00 uptime,
+        // and process restored 65 seconds later at 1:01:05 uptime.
+        val bootNowMs = 3_665_000L
+        val vm = newVm(savedHandle(accumulatedMs = 0L, startedAtMs = 3_600_000L)) { bootNowMs }
+
+        assertEquals(65, vm.uiState.value.elapsedSeconds)
+        assertTrue(vm.uiState.value.isRunning)
+        assertTrue(vm.uiState.value.isRestored)
+        assertEquals(TimerPhase.GREEN, vm.uiState.value.phase)
+    }
+
+    @Test
     fun runningHandle_crossingAPhaseWhileDead_firesOneCatchUpCueOnReturn() = runTimerTest {
         advanceTimeBy(70_000L)
         val vm = newVm(savedHandle(accumulatedMs = 0L, startedAtMs = 10_000L, phase = "BEFORE_GREEN")) {

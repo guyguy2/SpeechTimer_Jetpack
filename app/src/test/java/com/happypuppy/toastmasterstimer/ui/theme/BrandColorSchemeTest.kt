@@ -31,7 +31,11 @@ class BrandColorSchemeTest {
         assertReadable("$mode onBackground/background", scheme.onBackground, scheme.background)
         assertReadable("$mode onSurface/surface", scheme.onSurface, scheme.surface)
         assertReadable("$mode onSurfaceVariant/surface", scheme.onSurfaceVariant, scheme.surface)
+        assertReadable("$mode onSurfaceVariant/surfaceContainerLowest", scheme.onSurfaceVariant, scheme.surfaceContainerLowest)
+        assertReadable("$mode onSurfaceVariant/surfaceContainerLow", scheme.onSurfaceVariant, scheme.surfaceContainerLow)
         assertReadable("$mode onSurfaceVariant/surfaceContainer", scheme.onSurfaceVariant, scheme.surfaceContainer)
+        assertReadable("$mode onSurfaceVariant/surfaceContainerHigh", scheme.onSurfaceVariant, scheme.surfaceContainerHigh)
+        assertReadable("$mode onSurfaceVariant/surfaceContainerHighest", scheme.onSurfaceVariant, scheme.surfaceContainerHighest)
         assertReadable("$mode onPrimary/primary", scheme.onPrimary, scheme.primary)
         assertReadable("$mode onPrimaryContainer/primaryContainer", scheme.onPrimaryContainer, scheme.primaryContainer)
         assertReadable("$mode onSecondary/secondary", scheme.onSecondary, scheme.secondary)
@@ -62,6 +66,17 @@ class BrandColorSchemeTest {
     @Test
     fun darkBrandColorScheme_meetsContrastRequirements() {
         assertCorePairsReadable("dark", DarkColorScheme)
+    }
+
+    @Test
+    fun savedDataScreen_doesNotReduceOnSurfaceVariantAlpha() {
+        val savedDataFile = File("../shared/src/commonMain/kotlin/com/happypuppy/toastmasterstimer/ui/screens/SavedDataScreen.kt")
+        assertTrue("missing ${savedDataFile.absolutePath}", savedDataFile.isFile)
+        val source = savedDataFile.readText()
+        assertTrue(
+            "SavedDataScreen.kt must not apply .copy(alpha = ...) to onSurfaceVariant (breaks WCAG AA on surfaceContainerHighest)",
+            !Regex("""onSurfaceVariant\.copy\s*\(\s*alpha""").containsMatchIn(source)
+        )
     }
 
     @Test

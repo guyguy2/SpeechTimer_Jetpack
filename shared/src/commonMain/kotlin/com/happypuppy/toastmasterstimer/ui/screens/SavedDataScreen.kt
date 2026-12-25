@@ -1,7 +1,6 @@
 package com.happypuppy.toastmasterstimer.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,6 +23,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -64,6 +66,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -475,26 +478,28 @@ fun SavedDataScreen(
                     onDismissRequest = { showSortOptions = false },
                     title = { Text(stringResource(Res.string.saved_sort_dialog_title)) },
                     text = {
-                        Column {
+                        Column(modifier = Modifier.selectableGroup()) {
                             SortOption.entries.forEach { option ->
+                                val selectOption: () -> Unit = {
+                                    currentSortOption = option
+                                    showSortOptions = false
+                                    scope.launch { dataStoreManager.setSavedSortOption(option) }
+                                }
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable {
-                                            currentSortOption = option
-                                            showSortOptions = false
-                                            scope.launch { dataStoreManager.setSavedSortOption(option) }
-                                        }
+                                        .heightIn(min = 48.dp)
+                                        .selectable(
+                                            selected = currentSortOption == option,
+                                            role = Role.RadioButton,
+                                            onClick = selectOption
+                                        )
                                         .padding(vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     RadioButton(
                                         selected = currentSortOption == option,
-                                        onClick = {
-                                            currentSortOption = option
-                                            showSortOptions = false
-                                            scope.launch { dataStoreManager.setSavedSortOption(option) }
-                                        }
+                                        onClick = null
                                     )
                                     Text(
                                         text = stringResource(option.labelRes),
@@ -504,12 +509,12 @@ fun SavedDataScreen(
                             }
                         }
                     },
-                    confirmButton = {
+                    confirmButton = {},
+                    dismissButton = {
                         TextButton(onClick = { showSortOptions = false }) {
                             Text(stringResource(Res.string.common_cancel))
                         }
-                    },
-                    dismissButton = {}
+                    }
                 )
             }
         }
@@ -698,7 +703,7 @@ fun SpeakerCard(
             Text(
                 text = formattedDate,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(12.dp))
