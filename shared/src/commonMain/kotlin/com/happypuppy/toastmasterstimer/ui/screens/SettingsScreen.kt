@@ -26,10 +26,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -48,7 +53,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -243,6 +250,7 @@ fun SettingsScreenContent(
                         title = stringResource(Res.string.settings_dynamic_color),
                         description = stringResource(Res.string.settings_dynamic_color_description),
                         checked = dynamicColorEnabled,
+                        icon = Icons.Outlined.Palette,
                         onCheckedChange = onDynamicColorChange
                     )
                 }
@@ -251,6 +259,12 @@ fun SettingsScreenContent(
                     title = stringResource(Res.string.settings_keep_screen_on),
                     description = stringResource(Res.string.settings_keep_screen_on_description),
                     checked = keepScreenOnEnabled,
+                    icon = Icons.Outlined.Lightbulb,
+                    iconTint = if (keepScreenOnEnabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     onCheckedChange = onKeepScreenOnChange
                 )
 
@@ -260,6 +274,12 @@ fun SettingsScreenContent(
                     title = stringResource(Res.string.settings_vibration),
                     description = stringResource(Res.string.settings_vibration_description),
                     checked = vibrationEnabled,
+                    icon = Icons.Outlined.Vibration,
+                    iconTint = if (vibrationEnabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     onCheckedChange = onVibrationChange
                 )
 
@@ -267,6 +287,16 @@ fun SettingsScreenContent(
                     title = stringResource(Res.string.settings_sound),
                     description = stringResource(Res.string.settings_sound_description),
                     checked = soundEnabled,
+                    icon = if (soundEnabled) {
+                        Icons.AutoMirrored.Rounded.VolumeUp
+                    } else {
+                        Icons.AutoMirrored.Rounded.VolumeOff
+                    },
+                    iconTint = if (soundEnabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     onCheckedChange = onSoundChange
                 )
 
@@ -279,6 +309,12 @@ fun SettingsScreenContent(
                         onClick = onTestVibration,
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Vibration,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(stringResource(Res.string.settings_test_vibration))
                     }
 
@@ -425,7 +461,9 @@ fun SettingSwitch(
     title: String,
     description: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    icon: ImageVector? = null,
+    iconTint: Color = MaterialTheme.colorScheme.primary
 ) {
     Row(
         modifier = Modifier
@@ -439,6 +477,16 @@ fun SettingSwitch(
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .size(24.dp)
+            )
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
